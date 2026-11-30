@@ -97,14 +97,18 @@ dialog{border:0;padding:0;width:min(980px,100vw);max-width:100vw;max-height:94vh
 dialog::backdrop{background:rgba(7,17,31,.55);backdrop-filter:blur(3px)}
 .dwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-height:94vh}
 .viewer{background:#0B1626;position:relative;display:flex;flex-direction:column}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
-.slides::-webkit-scrollbar{display:none}
-.slides img,.slides video{flex:none;width:100%;scroll-snap-align:center;object-fit:contain;max-height:88vh;display:block;background:#0B1626}
+.slides{position:relative;flex:1;touch-action:pan-y;user-select:none}
+.slides img,.slides video{width:100%;object-fit:contain;max-height:88vh;display:none;background:#0B1626}
+.slides img.on,.slides video.on{display:block}
+.slides img{cursor:pointer;-webkit-user-drag:none}
+.slides img:only-child{cursor:default}
+.count{position:absolute;top:12px;right:12px;background:rgba(11,22,38,.78);color:#fff;font:600 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:999px;letter-spacing:.04em;pointer-events:none}
+.navbtn[disabled]{opacity:.3;cursor:default}
 .navbtn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
 .navbtn.prev{left:12px}.navbtn.next{right:12px}
 .dots{display:flex;gap:6px;justify-content:center;padding:12px}
-.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
-.dots i.on{background:#fff}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer}
+.dots button.on{background:#fff}
 .info{padding:26px 26px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
 .info .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .close{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -220,6 +224,7 @@ footer{margin-top:40px;text-align:center;font-size:12px;color:var(--muted)}
       <div class="slides" id="d-slides"></div>
       <button class="navbtn prev" id="d-prev" aria-label="Slide anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1626" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="navbtn next" id="d-next" aria-label="Próximo slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1626" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="count" id="d-count" hidden></span>
       <div class="dots" id="d-dots"></div>
     </div>
     <div class="info">
@@ -322,9 +327,9 @@ function abrir(n) {
     ? [`<video src="${p.video}" poster="${p.poster}" controls playsinline preload="metadata"></video>`]
     : p.slides.map((s, i) => `<img src="${s}" alt="Slide ${i+1} de ${p.slides.length}">`);
   $("#d-slides").innerHTML = midia.join("");
-  $("#d-slides").scrollLeft = 0;
-  $("#d-dots").innerHTML = midia.length > 1 ? midia.map((_, i) => `<i class="${i===0?"on":""}"></i>`).join("") : "";
-  $("#d-prev").hidden = $("#d-next").hidden = midia.length < 2;
+  $("#d-dots").innerHTML = midia.length > 1 ? midia.map((_, i) => `<button type="button" aria-label="Ir para a lâmina ${i+1}" data-i="${i}"></button>`).join("") : "";
+  $("#d-prev").hidden = $("#d-next").hidden = $("#d-count").hidden = midia.length < 2;
+  irPara(0);
   $("#d-nome").value = lsGet("g360_nome");
   $("#d-com").value = ""; $("#d-err").textContent = "";
   preencherStatus();
@@ -341,13 +346,38 @@ function preencherStatus() {
   }).join("") : '<p style="color:var(--muted);font-size:14px;margin:0">Nenhuma resposta ainda.</p>';
 }
 
+// navegação lâmina a lâmina: abre sempre na 1ª e segue a ordem
 const sl = $("#d-slides");
-sl.addEventListener("scroll", () => {
-  const i = Math.round(sl.scrollLeft / sl.clientWidth);
-  document.querySelectorAll("#d-dots i").forEach((d, k) => d.classList.toggle("on", k === i));
+let idx = 0;
+function irPara(i) {
+  const itens = sl.children; const total = itens.length;
+  if (!total) return;
+  idx = Math.max(0, Math.min(total - 1, i));
+  [...itens].forEach((el, k) => el.classList.toggle("on", k === idx));
+  document.querySelectorAll("#d-dots button").forEach((d, k) => { d.classList.toggle("on", k === idx); d.setAttribute("aria-current", k === idx); });
+  $("#d-count").textContent = `${idx + 1} / ${total}`;
+  $("#d-prev").disabled = idx === 0;
+  $("#d-next").disabled = idx === total - 1;
+}
+$("#d-prev").onclick = () => irPara(idx - 1);
+$("#d-next").onclick = () => irPara(idx + 1);
+$("#d-dots").onclick = (e) => { const b = e.target.closest("button"); if (b) irPara(+b.dataset.i); };
+sl.addEventListener("click", (e) => {
+  if (e.target.tagName !== "IMG" || sl.children.length < 2) return;
+  const r = e.target.getBoundingClientRect();
+  irPara(e.clientX - r.left < r.width * 0.3 ? idx - 1 : idx + 1);
 });
-$("#d-prev").onclick = () => sl.scrollBy({left: -sl.clientWidth, behavior: "smooth"});
-$("#d-next").onclick = () => sl.scrollBy({left: sl.clientWidth, behavior: "smooth"});
+let tx = null;
+sl.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, {passive: true});
+sl.addEventListener("touchend", (e) => {
+  if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 40) { irPara(dx < 0 ? idx + 1 : idx - 1); e.preventDefault(); }
+});
+document.addEventListener("keydown", (e) => {
+  if (!$("#det").open || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === "ArrowRight") irPara(idx + 1);
+  if (e.key === "ArrowLeft") irPara(idx - 1);
+});
 $("#d-close").onclick = () => { $("#det").close(); };
 $("#det").addEventListener("close", () => { atual = null; document.querySelectorAll("#d-slides video").forEach((v) => v.pause()); });
 $("#det").addEventListener("click", (e) => { if (e.target === $("#det")) $("#det").close(); });
