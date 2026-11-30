@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guardian 360° · Aprovação do lançamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#003366;--ink:#0B1626;--muted:#5B6B82;--line:#E3E8EF;--paper:#F4F6F9;--neon:#00B4FF;--ok:#12A26B;--okbg:#E6F6EF;--warn:#C27C0E;--warnbg:#FDF3E2;--white:#fff;--r:18px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 80px}
+header.top{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.eyebrow:before{content:"";width:26px;height:3px;background:var(--neon)}
+header h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;font-weight:800}
+header p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.5;max-width:560px}
+.progress{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:260px}
+.progress .lbl{display:flex;justify-content:space-between;gap:14px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.progress .lbl b{color:var(--ink);font-weight:600}
+.bar{height:8px;background:var(--paper);border-radius:99px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .a{background:var(--ok)} .bar .j{background:#F0B44C}
+.tabs{display:none;background:var(--white);border:1px solid var(--line);border-radius:99px;padding:5px;margin:0 0 18px;gap:4px}
+.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:99px;font-weight:600;color:var(--muted);font-size:15px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+.card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:22px}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.calhead h2{font-size:22px;font-weight:800}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:#C5CEDA;display:inline-block}
+.dot.aprovado{background:var(--ok)} .dot.ajuste{background:#F0B44C}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dow{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--muted);text-align:center;padding-bottom:4px}
+.day{min-height:132px;border-radius:14px;background:var(--paper);padding:8px;position:relative;display:flex;flex-direction:column;gap:6px}
+.day.out{background:transparent}
+.day .num{font-size:12px;font-weight:600;color:var(--muted)}
+.day.out .num{color:#C5CEDA}
+.day .pin,.day .reel{display:none}
+.post-btn{border:0;padding:0;background:none;text-align:left;display:block;width:100%;border-radius:10px;overflow:hidden;position:relative;outline-offset:3px}
+.post-btn img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:10px;transition:transform .2s}
+.post-btn:hover img{transform:scale(1.03)}
+.post-btn .tag{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.94);color:var(--ink);font-size:10px;font-weight:700;padding:3px 6px;border-radius:6px}
+.post-btn .st{position:absolute;right:6px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#C5CEDA}
+.post-btn .st.aprovado{background:var(--ok)} .post-btn .st.ajuste{background:#F0B44C}
+.agenda{display:none;flex-direction:column;gap:10px;margin-top:6px}
+.arow{display:flex;gap:14px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:left;width:100%}
+.arow img{width:64px;height:80px;object-fit:cover;border-radius:10px;flex:none}
+.arow .d{font-size:12px;font-weight:600;color:var(--navy);letter-spacing:.04em}
+.arow .n{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;margin:3px 0}
+.arow .f{font-size:13px;color:var(--muted)}
+.arow .pill{display:inline-block;margin-top:6px}
+.pill{font-size:12px;font-weight:600;padding:6px 10px;border-radius:99px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.aprovado{background:var(--okbg);color:var(--ok)} .pill.ajuste{background:var(--warnbg);color:var(--warn)}
+/* iPhone */
+.phonecol{position:sticky;top:20px}
+.phone{width:380px;max-width:100%;margin:0 auto;border-radius:56px;background:#0B0F16;padding:14px;box-shadow:0 30px 60px rgba(11,22,38,.18),inset 0 0 0 2px #2a3140}
+.screen{border-radius:44px;overflow:hidden;background:#fff;height:760px;display:flex;flex-direction:column;position:relative}
+.sbar{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:14px;font-weight:600;flex:none;position:relative}
+.island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:112px;height:32px;background:#000;border-radius:20px}
+.igtop{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 10px;flex:none}
+.igtop b{font-size:18px;font-weight:700;display:flex;align-items:center;gap:6px}
+.verif{width:14px;height:14px;border-radius:50%;background:#0095F6;display:inline-block}
+.scroll{overflow-y:auto;flex:1;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.prof{display:flex;align-items:center;gap:18px;padding:4px 16px 12px}
+.avatar{width:84px;height:84px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#00B4FF,#003366);flex:none}
+.avatar img{width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover;display:block}
+.stats{display:flex;justify-content:space-around;flex:1;text-align:center}
+.stats b{display:block;font-size:16px} .stats span{font-size:12px;color:#444}
+.bio{padding:0 16px 12px;font-size:13px;line-height:1.4}
+.bio b{display:block;font-size:14px}
+.bio .cat{color:#737373}
+.bio a{color:#00376B;font-weight:600;text-decoration:none}
+.igbtns{display:flex;gap:6px;padding:0 16px 12px}
+.igbtns span{flex:1;background:#EFEFEF;border-radius:8px;text-align:center;padding:7px;font-size:13px;font-weight:600}
+.highl{display:flex;gap:14px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none}
+.highl div{text-align:center;font-size:11px;width:62px;flex:none}
+.highl i{display:flex;width:62px;height:62px;border-radius:50%;border:1px solid #DBDBDB;align-items:center;justify-content:center;margin-bottom:5px;background:#0A1F3E;box-shadow:inset 0 0 0 3px #fff}
+.igtabs{display:flex;border-top:1px solid #DBDBDB}
+.igtabs span{flex:1;display:flex;justify-content:center;padding:10px;border-top:1px solid #000;margin-top:-1px}
+.igtabs span+span{border-top-color:transparent;opacity:.4}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.feed .post-btn,.feed .post-btn img{border-radius:0}
+.feed .post-btn img{aspect-ratio:3/4}
+.feed .pin{position:absolute;right:6px;top:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.feed .reel{position:absolute;right:6px;bottom:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.feed .st{left:6px;right:auto;top:auto;bottom:6px}
+.phone-note{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+/* detalhe */
+dialog{border:0;padding:0;width:min(980px,100vw);max-width:100vw;max-height:94vh;border-radius:26px;background:var(--white);color:var(--ink)}
+dialog::backdrop{background:rgba(7,17,31,.55);backdrop-filter:blur(3px)}
+.dwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-height:94vh}
+.viewer{background:#0B1626;position:relative;display:flex;flex-direction:column}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
+.slides::-webkit-scrollbar{display:none}
+.slides img,.slides video{flex:none;width:100%;scroll-snap-align:center;object-fit:contain;max-height:88vh;display:block;background:#0B1626}
+.navbtn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.navbtn.prev{left:12px}.navbtn.next{right:12px}
+.dots{display:flex;gap:6px;justify-content:center;padding:12px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots i.on{background:#fff}
+.info{padding:26px 26px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.info .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.close{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.info h2{font-size:28px;font-weight:800;line-height:1.1}
+.sec h3{font-family:Inter,sans-serif;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--navy);margin-bottom:8px;text-transform:uppercase}
+.sec p{margin:0;font-size:15px;line-height:1.55;color:#2A3546}
+.cap{white-space:pre-line;background:var(--paper);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;max-height:260px;overflow-y:auto}
+.copy{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--navy);margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:14px;padding:15px 14px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.ok{background:var(--ok);color:#fff} .btn.adj{background:var(--warnbg);color:var(--warn)}
+.btn.send{background:var(--navy);color:#fff;width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;resize:vertical;background:#fff;color:var(--ink)}
+textarea:focus,input:focus{outline:none;border-color:var(--navy)}
+label.small{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+.hist{display:flex;flex-direction:column;gap:8px}
+.hitem{border-left:3px solid var(--line);padding:4px 0 4px 12px;font-size:14px;line-height:1.45}
+.hitem.aprovado{border-color:var(--ok)} .hitem.ajuste{border-color:#F0B44C}
+.hitem small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:99px;font-size:14px;font-weight:600;transition:transform .25s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.err{color:#B42318;font-size:13px}
+footer{margin-top:40px;text-align:center;font-size:12px;color:var(--muted)}
+@media (max-width:1020px){
+  .grid{grid-template-columns:1fr}
+  .tabs{display:flex}
+  .panel[hidden]{display:none!important}
+  .phonecol{position:static}
+}
+@media (max-width:640px){
+  .wrap{padding:18px 14px 60px}
+  .card{padding:14px;border-radius:20px}
+  .week{gap:4px}
+  .day{min-height:64px;padding:5px;border-radius:10px}
+  .day .post-btn .tag{display:none}
+  .agenda{display:flex}
+  .progress{width:100%}
+  .phone{width:100%;max-width:370px;border-radius:50px;padding:11px}
+  .screen{height:min(720px,78vh);border-radius:40px}
+  dialog{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
+  .dwrap{grid-template-columns:1fr;max-height:none;height:100dvh;overflow-y:auto;display:block}
+  .slides img,.slides video{max-height:62vh}
+  .info{overflow:visible;padding:20px 18px 40px}
+  .info h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">GUARDIAN 360° · DEZEMBRO 2026</div>
+      <h1>Lançamento do Instagram</h1>
+      <p>Toque em um post no calendário ou no celular para ver os slides, a legenda e o objetivo. Depois é só aprovar, pedir ajuste ou deixar um comentário.</p>
+    </div>
+    <div class="progress" aria-live="polite">
+      <div class="lbl"><span>Avaliação dos posts</span><b id="prog-txt">0 de 12 aprovados</b></div>
+      <div class="bar"><i class="a" id="bar-a" style="width:0"></i><i class="j" id="bar-j" style="width:0"></i></div>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-cal" aria-selected="true" aria-controls="panel-cal">Calendário</button>
+    <button role="tab" id="tab-perfil" aria-selected="false" aria-controls="panel-perfil">Perfil no celular</button>
+  </div>
+
+  <div class="grid">
+    <section class="card panel" id="panel-cal" aria-label="Calendário de dezembro">
+      <div class="calhead">
+        <h2>Dezembro 2026</h2>
+        <div class="legend"><span><i class="dot"></i>Aguardando</span><span><i class="dot aprovado"></i>Aprovado</span><span><i class="dot ajuste"></i>Ajuste</span></div>
+      </div>
+      <div class="week" id="cal"></div>
+      <div class="agenda" id="agenda"></div>
+    </section>
+
+    <section class="phonecol panel" id="panel-perfil" aria-label="Simulação do perfil no Instagram">
+      <div class="phone">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><div class="island"></div><span>5G</span></div>
+          <div class="igtop"><b>guardian360 <i class="verif"></i></b>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>
+          <div class="scroll">
+            <div class="prof">
+              <div class="avatar"><img src="img/avatar.jpg" alt="Emblema da Guardian 360°"></div>
+              <div class="stats"><div><b>12</b><span>posts</span></div><div><b>—</b><span>seguidores</span></div><div><b>—</b><span>seguindo</span></div></div>
+            </div>
+            <div class="bio"><b>Guardian 360°</b><span class="cat">Serviço de segurança</span><br>Segurança eletrônica de alta performance.<br>Monitoramento 24h · Drone térmico · Natal/RN<br><a href="#" onclick="return false">Solicite seu orçamento</a></div>
+            <div class="igbtns"><span>Seguir</span><span>Mensagem</span><span>Contato</span></div>
+            <div class="highl" aria-hidden="true">
+              <div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><path d="M3 8.5l12-3.5 2 6-12 3.5z"/><path d="M7 13.5l1 4h3.5"/></svg></i>Serviços</div>
+              <div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><path d="M3 6h5M16 6h5M5.5 6v2.5h13V6M9 8.5v3.5h6V8.5"/></svg></i>Drone</div>
+              <div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></i>Central 24h</div>
+              <div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Orçamento</div>
+              <div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/></svg></i>Natal/RN</div>
+            </div>
+            <div class="igtabs" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><circle cx="12" cy="9" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span></div>
+            <div class="feed" id="feed"></div>
+          </div>
+        </div>
+      </div>
+      <p class="phone-note">Feed como ficará em 28/12, com o Reels fixado no topo.</p>
+    </section>
+  </div>
+  <footer>Planeje com Isa · Simulação do perfil e do calendário. As imagens são as artes finais dos posts.</footer>
+</div>
+
+<dialog id="det" aria-labelledby="d-title">
+  <button class="close" id="d-close" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1626" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="dwrap">
+    <div class="viewer">
+      <div class="slides" id="d-slides"></div>
+      <button class="navbtn prev" id="d-prev" aria-label="Slide anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1626" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="navbtn next" id="d-next" aria-label="Próximo slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1626" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="dots" id="d-dots"></div>
+    </div>
+    <div class="info">
+      <div>
+        <div class="meta"><span class="pill" id="d-date"></span><span class="pill" id="d-fmt"></span><span class="pill" id="d-status"></span></div>
+        <h2 id="d-title" style="margin-top:12px"></h2>
+      </div>
+      <div class="sec"><h3>Intuito do post</h3><p id="d-int"></p></div>
+      <div class="sec"><h3>Legenda</h3><div class="cap" id="d-cap"></div><button class="copy" id="d-copy">Copiar legenda</button></div>
+      <div class="sec">
+        <h3>Sua avaliação</h3>
+        <label class="small" for="d-nome">Seu nome</label>
+        <input type="text" id="d-nome" placeholder="Ex.: Carlos" autocomplete="name">
+        <div style="height:12px"></div>
+        <div class="actions">
+          <button class="btn ok" id="d-ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprovar</button>
+          <button class="btn adj" id="d-adj"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Pedir ajuste</button>
+        </div>
+        <div style="height:12px"></div>
+        <label class="small" for="d-com">Comentário (opcional para aprovar, recomendado para ajuste)</label>
+        <textarea id="d-com" rows="3" placeholder="Escreva aqui o que quer mudar ou comentar"></textarea>
+        <div style="height:10px"></div>
+        <button class="btn send" id="d-send">Enviar só o comentário</button>
+        <div class="err" id="d-err" role="alert"></div>
+      </div>
+      <div class="sec"><h3>Histórico</h3><div class="hist" id="d-hist"><p style="color:var(--muted);font-size:14px">Nenhuma resposta ainda.</p></div></div>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const POSTS = [{"n": 1, "dia": 1, "data": "Ter 01/12", "hora": "manhã", "nome": "Chegamos", "formato": "Post único", "fase": "Apresentar", "intuito": "Apresentar a marca e anunciar a chegada ao Instagram. Abre o perfil com a promessa central: segurança de todos os ângulos, em Natal e região.", "legenda": "A Guardian 360° chegou ao Instagram.\nSomos uma empresa de segurança eletrônica de Natal, com central de monitoramento 24h e um jeito simples de trabalhar: olhar para o seu espaço de todos os ângulos antes de indicar qualquer equipamento.\nPor aqui você vai entender como funcionam câmeras, alarmes, controle de acesso, proteção perimétrica e ronda aérea com drone térmico, e como escolher a combinação certa para a sua casa, empresa ou condomínio.\nSiga o perfil e ative as notificações. Ainda hoje mostramos o que acontece às 2h da manhã quando algo foge do normal.\n#guardian360 #segurancaeletronica #natalrn #monitoramento24h #parnamirim", "thumb": "img/c02-t.jpg", "slides": ["img/c02-s01.jpg"], "video": null, "poster": null}, {"n": 2, "dia": 1, "data": "Ter 01/12", "hora": "noite · fixar no perfil", "nome": "Reels \"2h da manhã\"", "formato": "Reels 9:16", "fase": "Apresentar", "intuito": "Gerar alcance com o cenário das 2h da manhã, mostrando detecção, verificação e resposta em sequência. Fica fixado como cartão de visita do perfil.", "legenda": "São 2h da manhã. Seu galpão, seus equipamentos e tudo o que você construiu estão lá fora.\nQuando algo foge do normal, a câmera detecta, o drone térmico confirma no escuro total e a central 24h age na hora. Prevenção, verificação e resposta: é assim que a Guardian 360° trabalha.\nConte nos comentários: o seu imóvel hoje é monitorado ou só gravado?\nSolicite seu orçamento pelo link da bio.\nCena simulada.\n#guardian360 #monitoramento24h #dronetermico #segurancaempresarial #natalrn", "thumb": "img/reels-capa-t.jpg", "slides": [], "video": "img/reels.mp4", "poster": "img/reels-capa.jpg"}, {"n": 3, "dia": 3, "data": "Qui 03/12", "hora": "", "nome": "Segurança 360°", "formato": "Carrossel · 6 slides", "fase": "Apresentar", "intuito": "Explicar o conceito que dá nome à marca e posicionar a Guardian como quem olha o espaço inteiro antes de indicar equipamento. Feito para ser salvo.", "legenda": "Segurança 360° não é prometer que nada vai acontecer. É olhar o ambiente inteiro antes de escolher qualquer equipamento.\nAcessos: quem entra, quando e por onde. Perímetro: a cerca e os pontos cegos que ninguém vê. Imagem e resposta: câmeras, drone e uma central 24h verificando e agindo.\nQuando essas três frentes trabalham juntas, você tem visão completa e resposta rápida.\nSalve este post para revisar os pontos de atenção do seu espaço e, se quiser um olhar profissional, solicite seu orçamento pelo link da bio.\n#guardian360 #seguranca360 #segurancaresidencial #natalrn", "thumb": "img/c03-t.jpg", "slides": ["img/c03-s01.jpg", "img/c03-s02.jpg", "img/c03-s03.jpg", "img/c03-s04.jpg", "img/c03-s05.jpg", "img/c03-s06.jpg"], "video": null, "poster": null}, {"n": 4, "dia": 7, "data": "Seg 07/12", "hora": "", "nome": "5 motivos", "formato": "Carrossel · 7 slides", "fase": "Explicar", "intuito": "Construir autoridade e confiança com os 5 pilares de alta performance, logo na primeira semana.", "legenda": "Escolher uma empresa de segurança é escolher em quem confiar quando você não está por perto.\nEstes são os 5 motivos que sustentam o trabalho da Guardian 360°: excelência no mercado, suporte técnico certificado, tecnologia de ponta, pronta resposta e infraestrutura redundante para operar 24 horas por dia, 7 dias por semana.\nArraste para conhecer cada um e, se ficou alguma dúvida, fale com um especialista pelo link da bio.\n#guardian360 #segurancaeletronica #monitoramento24h #natalrn", "thumb": "img/c04-t.jpg", "slides": ["img/c04-s01.jpg", "img/c04-s02.jpg", "img/c04-s03.jpg", "img/c04-s04.jpg", "img/c04-s05.jpg", "img/c04-s06.jpg", "img/c04-s07.jpg"], "video": null, "poster": null}, {"n": 5, "dia": 9, "data": "Qua 09/12", "hora": "", "nome": "Nossas soluções", "formato": "Carrossel · 7 slides", "fase": "Explicar", "intuito": "Apresentar o portfólio completo, um serviço por slide, e levar quem está em dúvida a pedir orientação.", "legenda": "Cada espaço pede uma combinação diferente de proteção. Por isso a Guardian 360° trabalha com cinco soluções que se completam:\nCFTV e videomonitoramento 24h, com câmeras de visão noturna e análise de vídeo em nuvem.\nAlarmes e detecção, com centrais monitoradas e sensores de presença e de abertura.\nControle de acesso, com biometria, cartões e fechaduras eletrônicas.\nProteção perimétrica, com cercas elétricas, concertinas e sensores de ruptura.\nRonda aérea noturna com drone térmico, para ver onde a câmera não alcança.\nNão sabe qual faz sentido para você? Conte o seu cenário pelo link da bio e a nossa equipe orienta sem compromisso.\n#guardian360 #cftv #alarmemonitorado #controledeacesso #natalrn", "thumb": "img/c05-t.jpg", "slides": ["img/c05-s01.jpg", "img/c05-s02.jpg", "img/c05-s03.jpg", "img/c05-s04.jpg", "img/c05-s05.jpg", "img/c05-s06.jpg", "img/c05-s07.jpg"], "video": null, "poster": null}, {"n": 6, "dia": 11, "data": "Sex 11/12", "hora": "", "nome": "Depois de um alerta", "formato": "Carrossel · 6 slides", "fase": "Explicar", "intuito": "Quebrar a objeção \"o que acontece quando o alarme dispara?\" com o passo a passo da pronta resposta. Feito para ser compartilhado.", "legenda": "Muita gente tem alarme, mas nunca soube o que acontece quando ele dispara.\nNa Guardian 360° são quatro passos: o sinal chega na hora à central 24h, a ocorrência é verificada por câmera e, quando preciso, por drone térmico, a sinalização é acionada no local e você é avisado, e a equipe de pronta resposta vai até o imóvel.\nVocê não fica sozinho quando algo foge do normal.\nEnvie este post para quem tem alarme e nunca soube como funciona o atendimento. Orçamento pelo link da bio.\n#guardian360 #alarmemonitorado #prontaresposta #monitoramento24h #natalrn", "thumb": "img/c06-t.jpg", "slides": ["img/c06-s01.jpg", "img/c06-s02.jpg", "img/c06-s03.jpg", "img/c06-s04.jpg", "img/c06-s05.jpg", "img/c06-s06.jpg"], "video": null, "poster": null}, {"n": 7, "dia": 14, "data": "Seg 14/12", "hora": "", "nome": "Checklist das festas", "formato": "Carrossel · 7 slides", "fase": "Aproximar", "intuito": "Conteúdo útil e sazonal para as viagens de fim de ano: gera salvamentos e marcações e apresenta o monitoramento como solução.", "legenda": "Vai viajar nas festas de fim de ano? Salve este checklist para conferir antes de pegar a estrada:\n1. Portas, janelas e portão conferidos.\n2. Alarme ativado e testado.\n3. Câmeras funcionando e acesso pelo celular em dia.\n4. Luzes com timer para parecer que tem alguém em casa.\n5. Um contato de confiança avisado.\nE se quiser viajar com monitoramento 24h e pronta resposta, a Guardian 360° acompanha daqui. Marque quem vai viajar com você e solicite seu orçamento pelo link da bio.\n#guardian360 #viagemdefimdeano #segurancaresidencial #natalrn", "thumb": "img/c11-t.jpg", "slides": ["img/c11-s01.jpg", "img/c11-s02.jpg", "img/c11-s03.jpg", "img/c11-s04.jpg", "img/c11-s05.jpg", "img/c11-s06.jpg", "img/c11-s07.jpg"], "video": null, "poster": null}, {"n": 8, "dia": 16, "data": "Qua 16/12", "hora": "", "nome": "Caiu a energia", "formato": "Carrossel · 5 slides", "fase": "Explicar", "intuito": "Responder à dúvida frequente sobre queda de energia e internet, mostrando a redundância do sistema e da central.", "legenda": "Caiu a energia. O seu alarme continua funcionando?\nEssa é uma das perguntas que mais ouvimos. Na Guardian 360°, o sistema do seu imóvel conta com nobreak para continuar ligado e chip de dados M2M para continuar comunicando mesmo sem internet. Na central, nobreak, gerador e conexão redundante mantêm o monitoramento operando 24 horas por dia.\nMonitoramento que não para, nem quando a energia cai.\nSalve e envie para quem tem essa dúvida. Orçamento pelo link da bio.\n#guardian360 #alarmemonitorado #monitoramento24h #natalrn", "thumb": "img/c08-t.jpg", "slides": ["img/c08-s01.jpg", "img/c08-s02.jpg", "img/c08-s03.jpg", "img/c08-s04.jpg", "img/c08-s05.jpg"], "video": null, "poster": null}, {"n": 9, "dia": 18, "data": "Sex 18/12", "hora": "", "nome": "Seu negócio", "formato": "Carrossel · 6 slides", "fase": "Converter", "intuito": "Falar com empresas no período de recesso, quando ficam fechadas por dias seguidos, e levar à visita técnica.", "legenda": "Fim de ano é época de recesso, e muitos negócios ficam fechados por dias seguidos. A operação para, mas o patrimônio continua lá.\nPara comércios, galpões e indústrias, a Guardian 360° combina CFTV em alta definição, pronta resposta, controle de acesso de funcionários e visitantes e ronda com drone térmico para grandes áreas.\nAgende uma visita técnica pelo link da bio e passe o recesso com o seu negócio protegido.\n#guardian360 #segurancaempresarial #galpao #comercio #natalrn", "thumb": "img/c09-t.jpg", "slides": ["img/c09-s01.jpg", "img/c09-s02.jpg", "img/c09-s03.jpg", "img/c09-s04.jpg", "img/c09-s05.jpg", "img/c09-s06.jpg"], "video": null, "poster": null}, {"n": 10, "dia": 21, "data": "Seg 21/12", "hora": "", "nome": "Câmera comum × drone térmico", "formato": "Carrossel · 5 slides", "fase": "Explicar", "intuito": "Provar o diferencial mais raro da região, o drone térmico, numa comparação visual simples.", "legenda": "À noite, a câmera comum depende de luz. Quando ela falta, quase nada aparece na imagem.\nO drone térmico enxerga o calor: a presença aparece na hora, mesmo no escuro total, e grandes áreas como galpões, condomínios e terrenos ficam cobertas, inclusive nos pontos cegos.\nA ronda aérea noturna com drone térmico é um diferencial raro na região e faz parte das soluções da Guardian 360°.\nArraste para comparar e fale com um especialista pelo link da bio.\nImagens ilustrativas.\n#guardian360 #dronetermico #rondaaerea #segurancaempresarial #natalrn", "thumb": "img/c07-t.jpg", "slides": ["img/c07-s01.jpg", "img/c07-s02.jpg", "img/c07-s03.jpg", "img/c07-s04.jpg", "img/c07-s05.jpg"], "video": null, "poster": null}, {"n": 11, "dia": 23, "data": "Qua 23/12", "hora": "", "nome": "Controle de acesso", "formato": "Post único", "fase": "Aproximar", "intuito": "Apresentar o controle de acesso com um gancho do dia a dia: chave copiada não diz quem entrou.", "legenda": "Chave copiada não diz quem entrou.\nCom o controle de acesso da Guardian 360°, cada pessoa tem o seu acesso: família, funcionários, prestadores e visitantes, por biometria, cartão de proximidade ou fechadura eletrônica, com registro de entrada.\nVocê define quem entra, quando e por onde.\nSolicite seu orçamento pelo link da bio.\n#guardian360 #controledeacesso #biometria #natalrn", "thumb": "img/c10-t.jpg", "slides": ["img/c10-s01.jpg"], "video": null, "poster": null}, {"n": 12, "dia": 28, "data": "Seg 28/12", "hora": "", "nome": "Projeto sob medida", "formato": "Post único", "fase": "Converter", "intuito": "Fechar o mês com conversão: visita técnica e orçamento, com o gancho de ano novo.", "legenda": "Ano novo, imóvel protegido de todos os ângulos.\nCada imóvel tem acessos, rotinas e pontos cegos diferentes. Por isso todo projeto da Guardian 360° começa com uma visita técnica: mapeamos o espaço e indicamos o equipamento certo para o seu risco real, sem excesso e sem lacuna.\nAtendemos Natal, Parnamirim e Região Metropolitana. Solicite seu orçamento pelo link da bio ou pelo WhatsApp.\n#guardian360 #segurancaeletronica #visitatecnica #natalrn #parnamirim", "thumb": "img/c12-t.jpg", "slides": ["img/c12-s01.jpg"], "video": null, "poster": null}];
+const SB_URL = "https://sjpivlracfgbtlflkmkk.supabase.co";
+const SB_KEY = "sb_publishable_8wW7YYZi7OXYU4BEmidW4w_54w0xzfJ";
+const TABLE = "guardian_aprovacoes";
+let respostas = [];
+let atual = null;
+
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STATUS_TXT = {aprovado: "Aprovado", ajuste: "Ajuste pedido", "": "Aguardando"};
+
+function statusDe(n) {
+  const r = respostas.filter((x) => x.post === n && (x.acao === "aprovado" || x.acao === "ajuste"));
+  return r.length ? r[r.length - 1].acao : "";
+}
+function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600); }
+
+function tile(p, cls = "") {
+  const st = statusDe(p.n);
+  return `<button class="post-btn ${cls}" data-n="${p.n}" aria-label="Post ${String(p.n).padStart(2,"0")}, ${esc(p.nome)}, ${STATUS_TXT[st]}">
+    <img src="${p.thumb}" alt="" loading="lazy"><span class="tag">${String(p.n).padStart(2,"0")}</span><span class="st ${st}"></span>
+    ${p.video ? '<svg class="reel" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>' : ""}
+    ${p.video ? '<svg class="pin" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3l7 7-3 1-4 4 1 5-2 1-4-5-5 5-1-1 5-5-5-4 1-2 5 1 4-4z"/></svg>' : ""}
+  </button>`;
+}
+
+function render() {
+  // calendário: dezembro 2026 começa numa terça
+  const dow = ["SEG","TER","QUA","QUI","SEX","SÁB","DOM"];
+  let h = dow.map((d) => `<div class="dow">${d}</div>`).join("");
+  h += `<div class="day out"><span class="num">30</span></div>`;
+  for (let d = 1; d <= 31; d++) {
+    const ps = POSTS.filter((p) => p.dia === d);
+    h += `<div class="day"><span class="num">${d}</span>${ps.map((p) => tile(p)).join("")}</div>`;
+  }
+  for (let d = 1; d <= 3; d++) h += `<div class="day out"><span class="num">${d}</span></div>`;
+  $("#cal").innerHTML = h;
+  // agenda (celular)
+  $("#agenda").innerHTML = POSTS.map((p) => {
+    const st = statusDe(p.n);
+    return `<button class="arow" data-n="${p.n}"><img src="${p.thumb}" alt=""><div><div class="d">${esc(p.data)}${p.hora ? " · " + esc(p.hora) : ""}</div><div class="n">${String(p.n).padStart(2,"0")} · ${esc(p.nome)}</div><div class="f">${esc(p.formato)}</div><span class="pill ${st}">${STATUS_TXT[st]}</span></div></button>`;
+  }).join("");
+  // feed: Reels fixado primeiro, depois do mais recente ao mais antigo
+  const fixado = POSTS.filter((p) => p.video);
+  const resto = POSTS.filter((p) => !p.video).slice().reverse();
+  $("#feed").innerHTML = [...fixado, ...resto].map((p) => tile(p)).join("");
+  // progresso
+  const ap = POSTS.filter((p) => statusDe(p.n) === "aprovado").length;
+  const aj = POSTS.filter((p) => statusDe(p.n) === "ajuste").length;
+  $("#prog-txt").textContent = `${ap} de ${POSTS.length} aprovados` + (aj ? ` · ${aj} com ajuste` : "");
+  $("#bar-a").style.width = (ap / POSTS.length * 100) + "%";
+  $("#bar-j").style.width = (aj / POSTS.length * 100) + "%";
+  document.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => abrir(+b.dataset.n));
+  if (atual) preencherStatus();
+}
+
+function abrir(n) {
+  const p = POSTS.find((x) => x.n === n); atual = p;
+  $("#d-title").textContent = `${String(p.n).padStart(2,"0")} · ${p.nome}`;
+  $("#d-date").textContent = p.data + (p.hora ? " · " + p.hora : "");
+  $("#d-fmt").textContent = `${p.formato} · Fase ${p.fase}`;
+  $("#d-int").textContent = p.intuito;
+  $("#d-cap").textContent = p.legenda;
+  const midia = p.video
+    ? [`<video src="${p.video}" poster="${p.poster}" controls playsinline preload="metadata"></video>`]
+    : p.slides.map((s, i) => `<img src="${s}" alt="Slide ${i+1} de ${p.slides.length}">`);
+  $("#d-slides").innerHTML = midia.join("");
+  $("#d-slides").scrollLeft = 0;
+  $("#d-dots").innerHTML = midia.length > 1 ? midia.map((_, i) => `<i class="${i===0?"on":""}"></i>`).join("") : "";
+  $("#d-prev").hidden = $("#d-next").hidden = midia.length < 2;
+  $("#d-nome").value = lsGet("g360_nome");
+  $("#d-com").value = ""; $("#d-err").textContent = "";
+  preencherStatus();
+  $("#det").showModal();
+}
+function preencherStatus() {
+  const st = statusDe(atual.n);
+  const el = $("#d-status"); el.className = "pill " + st; el.textContent = STATUS_TXT[st];
+  const hs = respostas.filter((x) => x.post === atual.n);
+  $("#d-hist").innerHTML = hs.length ? hs.slice().reverse().map((x) => {
+    const quando = new Date(x.criado_em).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+    const rot = x.acao === "aprovado" ? "Aprovou" : x.acao === "ajuste" ? "Pediu ajuste" : "Comentou";
+    return `<div class="hitem ${x.acao}"><small>${esc(x.autor || "Sem nome")} · ${rot} · ${quando}</small>${esc(x.comentario || "")}</div>`;
+  }).join("") : '<p style="color:var(--muted);font-size:14px;margin:0">Nenhuma resposta ainda.</p>';
+}
+
+const sl = $("#d-slides");
+sl.addEventListener("scroll", () => {
+  const i = Math.round(sl.scrollLeft / sl.clientWidth);
+  document.querySelectorAll("#d-dots i").forEach((d, k) => d.classList.toggle("on", k === i));
+});
+$("#d-prev").onclick = () => sl.scrollBy({left: -sl.clientWidth, behavior: "smooth"});
+$("#d-next").onclick = () => sl.scrollBy({left: sl.clientWidth, behavior: "smooth"});
+$("#d-close").onclick = () => { $("#det").close(); };
+$("#det").addEventListener("close", () => { atual = null; document.querySelectorAll("#d-slides video").forEach((v) => v.pause()); });
+$("#det").addEventListener("click", (e) => { if (e.target === $("#det")) $("#det").close(); });
+$("#d-copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(atual.legenda); toast("Legenda copiada"); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($("#d-cap")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Legenda selecionada: copie com Ctrl+C"); }
+};
+
+async function api(path, opts = {}) {
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, {...opts, headers: {apikey: SB_KEY, "Content-Type": "application/json", ...(opts.headers || {})}});
+  if (!r.ok) throw new Error(await r.text());
+  return r.status === 204 ? null : r.json();
+}
+async function carregar() {
+  try { respostas = await api(`${TABLE}?select=*&order=criado_em.asc`); render(); }
+  catch (e) { console.error(e); toast("Não foi possível carregar as respostas agora."); }
+}
+async function enviar(acao) {
+  const nome = $("#d-nome").value.trim();
+  const com = $("#d-com").value.trim();
+  $("#d-err").textContent = "";
+  if (!nome) { $("#d-err").textContent = "Escreva o seu nome antes de enviar."; $("#d-nome").focus(); return; }
+  if (acao === "comentario" && !com) { $("#d-err").textContent = "Escreva o comentário antes de enviar."; $("#d-com").focus(); return; }
+  lsSet("g360_nome", nome);
+  const btns = ["#d-ok","#d-adj","#d-send"].map((s) => $(s)); btns.forEach((b) => b.disabled = true);
+  try {
+    const row = await api(TABLE, {method: "POST", headers: {Prefer: "return=representation"}, body: JSON.stringify({post: atual.n, post_nome: atual.nome, acao, comentario: com || null, autor: nome})});
+    respostas.push(row[0]); $("#d-com").value = ""; render();
+    toast(acao === "aprovado" ? "Post aprovado. Obrigado!" : acao === "ajuste" ? "Pedido de ajuste enviado" : "Comentário enviado");
+  } catch (e) { console.error(e); $("#d-err").textContent = "Não foi possível enviar. Verifique a internet e tente de novo."; }
+  btns.forEach((b) => b.disabled = false);
+}
+$("#d-ok").onclick = () => enviar("aprovado");
+$("#d-adj").onclick = () => enviar("ajuste");
+$("#d-send").onclick = () => enviar("comentario");
+
+// abas (celular)
+function aba(qual) {
+  const cal = qual === "cal";
+  $("#tab-cal").setAttribute("aria-selected", cal); $("#tab-perfil").setAttribute("aria-selected", !cal);
+  if (matchMedia("(max-width:1020px)").matches) { $("#panel-cal").hidden = !cal; $("#panel-perfil").hidden = cal; }
+}
+$("#tab-cal").onclick = () => aba("cal");
+$("#tab-perfil").onclick = () => aba("perfil");
+matchMedia("(max-width:1020px)").addEventListener("change", (m) => { if (!m.matches) { $("#panel-cal").hidden = false; $("#panel-perfil").hidden = false; } else aba($("#tab-cal").getAttribute("aria-selected") === "true" ? "cal" : "perfil"); });
+aba("cal");
+render();
+carregar();
+setInterval(carregar, 30000);
+</script>
+</body>
+</html>
